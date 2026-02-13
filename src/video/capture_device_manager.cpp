@@ -210,8 +210,9 @@ void CaptureDeviceManager::enumerateDirectShow() {
 
             // Get friendly name via property bag
             Microsoft::WRL::ComPtr<IPropertyBag> propBag;
+#pragma warning(suppress: 6387)  // COM BindToStorage: nullptr bind context is valid
             hr = moniker->BindToStorage(nullptr, nullptr, IID_PPV_ARGS(&propBag));
-            if (SUCCEEDED(hr) && propBag) {
+            if (SUCCEEDED(hr) && propBag.Get() != nullptr) {
                 VARIANT var;
                 VariantInit(&var);
 

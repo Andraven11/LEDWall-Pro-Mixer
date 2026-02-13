@@ -1670,13 +1670,14 @@ uint32_t Compositor::applyEffectChain(effects::EffectChain* chain,
         shader->setUniformValue("uInputTexture", 0);
 
         // Bind LUT 3D texture if applicable
-        if (lutEffect && lutEffect->lutTextureId() != 0) {
+        if (lutEffect != nullptr && lutEffect->lutTextureId() != 0) {
             gl->glActiveTexture(GL_TEXTURE1);
             gl->glBindTexture(GL_TEXTURE_3D, lutEffect->lutTextureId());
             shader->setUniformValue("uLUTTexture", 1);
         }
 
         // Set effect-specific uniforms via the effect's setUniforms callback
+#pragma warning(suppress: 28182)  // effect is non-null (from enabledEffects + shader check)
         effect->setUniforms([&](const QString& name, const QVariant& value) {
             if (value.typeId() == QMetaType::Double || value.typeId() == QMetaType::Float) {
                 shader->setUniformValue(name.toUtf8().constData(),

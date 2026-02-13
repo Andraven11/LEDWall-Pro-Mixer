@@ -261,7 +261,7 @@ void MultiViewRenderer::autoAssignSources()
         auto& s      = m_slots[static_cast<size_t>(idx)];
         s.type        = MultiViewSlotType::InputSource;
         s.sourceId    = sourceIds[i];
-        auto* src     = m_inputManager->source(sourceIds[i]);
+        auto* src     = m_inputManager ? m_inputManager->source(sourceIds[i]) : nullptr;
         s.label       = src ? src->name() : sourceIds[i];
         s.showTally   = true;
     }
