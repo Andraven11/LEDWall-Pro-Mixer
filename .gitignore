@@ -1,0 +1,144 @@
+# Build directories
+build/
+build_*/
+install/
+.build/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+
+# Visual Studio / MSBuild
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcpkg/
+
+# Qt
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+*.moc
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.qmlc
+*.jsc
+Makefile*
+*build-*
+*.qm
+.qmake.cache
+.qmake.stash
+
+# Executables
+*.exe
+*.out
+*.app
+*.deb
+*.rpm
+*.dmg
+*.pkg
+
+# Libraries
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lib
+*.a
+*.la
+*.lo
+
+# Object files
+*.o
+*.obj
+*.ko
+*.elf
+
+# CUDA
+*.cubin
+*.fatbin
+*.ptx
+
+# Temporary files
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/settings.json.local
+# Keep workspace file
+# *.code-workspace
+
+# Logs
+*.log
+logs/
+aqtinstall.log
+
+# Cache
+.cache/
+*.cache
+
+# Performance profiling
+*.nvprof
+*.qdrep
+*.qdstrm
+perf.data*
+gmon.out
+
+# AI Models (large files)
+models/*.onnx
+models/*.trt
+models/*.pth
+models/*.bin
+
+# Video test files
+test_videos/
+samples/
+
+# Third party libraries build artifacts (source is tracked)
+third_party/*/build/
+third_party/*/CMakeFiles/
+third_party/ffmpeg/ffmpeg-*/
+
+# Documentation generated files
+docs/html/
+docs/latex/
+*.pdf
+
+# Configuration files with sensitive data
+config/production.json
+config/secrets.json
+*.key
+*.pem# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+dist/
+
+.cursor/
+

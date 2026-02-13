@@ -1,0 +1,134 @@
+{
+    "application": {
+        "name": "LEDWall Pro Mixer",
+        "version": "3.0.0",
+        "log_level": "INFO",
+        "config_version": "2.0"
+    },
+    "performance": {
+        "target_fps": 60,
+        "max_latency_ms": 16,
+        "enable_frame_dropping": false,
+        "gpu_memory_budget_gb": 16,
+        "cpu_thread_count": -1,
+        "enable_zero_copy": true,
+        "enable_async_processing": true,
+        "enable_performance_monitoring": true
+    },
+    "gpu": {
+        "enable_multi_gpu": true,
+        "primary_gpu": 0,
+        "gpu_roles": {
+            "0": "rendering",
+            "1": "ai_processing",
+            "2": "encoding"
+        },
+        "memory_pool_size_gb": 4,
+        "enable_gpu_scheduling": true,
+        "cuda_streams": 8,
+        "enable_nvlink": true,
+        "power_limit_watts": 0
+    },
+    "ai": {
+        "enable_ai_processing": true,
+        "models_directory": "plugins/ai_models",
+        "batch_size": 4,
+        "use_fp16": true,
+        "enable_tensorrt": true,
+        "cache_models": true,
+        "max_ai_latency_ms": 8,
+        "available_models": {
+            "upscaler": "realesrgan_4x.onnx",
+            "denoiser": "fastdvdnet.onnx", 
+            "background_remover": "u2net.onnx",
+            "face_enhancer": "gfpgan.onnx"
+        }
+    },
+    "video": {
+        "decoder_threads": 4,
+        "encoder_preset": "p4",
+        "enable_hardware_decode": true,
+        "enable_hardware_encode": true,
+        "buffer_frames": 3,
+        "enable_frame_prediction": false,
+        "max_input_sources": 32,
+        "supported_formats": [
+            "mp4", "mov", "avi", "mkv", "webm",
+            "h264", "h265", "av1", "vp9"
+        ]
+    },
+    "audio": {
+        "sample_rate": 48000,
+        "bit_depth": 24,
+        "channels": 2,
+        "buffer_size": 256,
+        "enable_low_latency": true,
+        "audio_device": "default"
+    },
+    "display": {
+        "enable_multi_display": true,
+        "max_displays": 16,
+        "enable_bezel_compensation": true,
+        "enable_color_calibration": true,
+        "default_refresh_rate": 60,
+        "enable_vsync": false,
+        "led_controllers": [
+            {
+                "type": "novastar",
+                "ip": "192.168.1.100",
+                "port": 5200,
+                "enabled": false
+            },
+            {
+                "type": "linsn",
+                "ip": "192.168.1.101", 
+                "port": 5005,
+                "enabled": false
+            }
+        ]
+    },
+    "network": {
+        "enable_streaming": true,
+        "max_streams": 8,
+        "enable_ndi": true,
+        "enable_srt": true,
+        "rtmp_servers": [
+            {
+                "name": "YouTube",
+                "url": "rtmp://a.rtmp.youtube.com/live2/",
+                "enabled": false
+            },
+            {
+                "name": "Twitch",
+                "url": "rtmp://live.twitch.tv/live/",
+                "enabled": false
+            }
+        ]
+    },
+    "ui": {
+        "theme": "dark",
+        "enable_touch": true,
+        "enable_multi_monitor_ui": true,
+        "preview_quality": "high",
+        "enable_waveform": true,
+        "enable_vectorscope": true,
+        "enable_audio_meters": true,
+        "auto_save_interval_minutes": 5
+    },
+    "effects": {
+        "plugins_directory": "plugins/effects",
+        "enable_gpu_effects": true,
+        "max_effects_per_layer": 16,
+        "enable_effect_caching": true
+    },
+    "monitoring": {
+        "enable_telemetry": true,
+        "export_metrics": false,
+        "alert_thresholds": {
+            "gpu_temp_celsius": 80,
+            "gpu_usage_percent": 95,
+            "memory_usage_percent": 90,
+            "dropped_frames_per_minute": 5
+        }
+    }
+}

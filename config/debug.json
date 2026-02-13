@@ -1,0 +1,34 @@
+{
+    "extends": "default.json",
+    "application": {
+        "log_level": "DEBUG"
+    },
+    "performance": {
+        "target_fps": 30,
+        "enable_frame_dropping": true,
+        "enable_performance_monitoring": true
+    },
+    "gpu": {
+        "enable_multi_gpu": false,
+        "primary_gpu": 0,
+        "memory_pool_size_gb": 2,
+        "cuda_streams": 4
+    },
+    "ai": {
+        "batch_size": 1,
+        "use_fp16": false,
+        "max_ai_latency_ms": 50
+    },
+    "video": {
+        "buffer_frames": 1,
+        "max_input_sources": 4
+    },
+    "display": {
+        "max_displays": 2,
+        "enable_vsync": true
+    },
+    "monitoring": {
+        "enable_telemetry": true,
+        "export_metrics": true
+    }
+}

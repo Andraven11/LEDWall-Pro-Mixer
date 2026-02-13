@@ -1,0 +1,51 @@
+{
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.generator": "Ninja",
+    "cmake.configureArgs": [
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCUDA_ARCHITECTURES=75",
+        "-DENABLE_CUDA_OPTIMIZATION=ON"
+    ],
+    "files.associations": {
+        "*.glsl": "glsl",
+        "*.compute": "glsl",
+        "*.vert": "glsl",
+        "*.frag": "glsl",
+        "*.cu": "cuda-cpp",
+        "*.cuh": "cuda-cpp"
+    },
+    "C_Cpp.default.cppStandard": "c++20",
+    "C_Cpp.default.cStandard": "c17",
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/src",
+        "${workspaceFolder}/third_party",
+        "/usr/local/cuda/include",
+        "/opt/Qt/6.6.0/gcc_64/include"
+    ],
+    "C_Cpp.default.defines": [
+        "QT_QML_DEBUG",
+        "QT_DECLARATIVE_DEBUG"
+    ],
+    "editor.rulers": [80, 120],
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "glsl-canvas.showGlslErrors": true,
+    "cmake.debugConfig": {
+        "name": "LEDWall Pro Mixer Debug",
+        "type": "cppdbg",
+        "request": "launch",
+        "program": "${workspaceFolder}/build/LEDWallProMixer",
+        "args": ["--debug", "--gpu-debug"],
+        "stopAtEntry": false,
+        "cwd": "${workspaceFolder}",
+        "environment": [
+            {
+                "name": "CUDA_VISIBLE_DEVICES",
+                "value": "0"
+            }
+        ],
+        "console": "integratedTerminal"
+    }
+}

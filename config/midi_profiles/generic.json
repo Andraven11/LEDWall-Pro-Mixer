@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Generic MIDI Controller",
+  "description": "Basic mapping for any standard MIDI controller with CCs and notes",
+  "mappings": [
+    { "event": { "type": "CC", "channel": 0, "number": 1 }, "binding": { "action": "fader", "parameter": 0, "label": "Fader 1" } },
+    { "event": { "type": "CC", "channel": 0, "number": 2 }, "binding": { "action": "fader", "parameter": 1, "label": "Fader 2" } },
+    { "event": { "type": "CC", "channel": 0, "number": 3 }, "binding": { "action": "fader", "parameter": 2, "label": "Fader 3" } },
+    { "event": { "type": "CC", "channel": 0, "number": 4 }, "binding": { "action": "fader", "parameter": 3, "label": "Fader 4" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 0 }, "binding": { "action": "select_input", "parameter": 0, "label": "Select Input 1" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 1 }, "binding": { "action": "select_input", "parameter": 1, "label": "Select Input 2" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 2 }, "binding": { "action": "select_input", "parameter": 2, "label": "Select Input 3" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 3 }, "binding": { "action": "select_input", "parameter": 3, "label": "Select Input 4" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 4 }, "binding": { "action": "cut", "parameter": 0, "label": "Cut" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 5 }, "binding": { "action": "auto_transition", "parameter": 0, "label": "Auto Transition" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 6 }, "binding": { "action": "record_toggle", "parameter": 0, "label": "Record Toggle" } }
+  ]
+}

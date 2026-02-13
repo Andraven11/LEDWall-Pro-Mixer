@@ -1,0 +1,65 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "Linux Debug",
+            "includePath": [
+                "${workspaceFolder}/src/**",
+                "${workspaceFolder}/third_party/**",
+                "/usr/local/cuda/include",
+                "/usr/include/x86_64-linux-gnu/qt6",
+                "/usr/include/x86_64-linux-gnu/qt6/QtCore",
+                "/usr/include/x86_64-linux-gnu/qt6/QtGui", 
+                "/usr/include/x86_64-linux-gnu/qt6/QtWidgets",
+                "/usr/include/x86_64-linux-gnu/qt6/QtOpenGL",
+                "/usr/include/x86_64-linux-gnu/qt6/QtMultimedia",
+                "/usr/include/libavcodec",
+                "/usr/include/libavformat",
+                "/usr/include/libavutil",
+                "/usr/include/libswscale"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE",
+                "QT_QML_DEBUG",
+                "QT_DECLARATIVE_DEBUG",
+                "__CUDA_ARCH__=750"
+            ],
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-gcc-x64",
+            "configurationProvider": "ms-vscode.cmake-tools",
+            "compilerArgs": [
+                "-Wall",
+                "-Wextra", 
+                "-Wpedantic",
+                "-march=native"
+            ]
+        },
+        {
+            "name": "Windows Debug",
+            "includePath": [
+                "${workspaceFolder}/src/**",
+                "${workspaceFolder}/build/**",
+                "C:/Qt/6.6.0/msvc2019_64/include/**"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE",
+                "WIN32",
+                "_WIN32",
+                "QT_QML_DEBUG",
+                "QT_DECLARATIVE_DEBUG"
+            ],
+            "windowsSdkVersion": "10.0.22621.0",
+            "compilerPath": "C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "windows-msvc-x64",
+            "configurationProvider": "ms-vscode.cmake-tools"
+        }
+    ]
+}

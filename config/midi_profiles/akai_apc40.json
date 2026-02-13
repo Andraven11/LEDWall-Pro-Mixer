@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Akai APC40",
+  "description": "Mapping for Akai APC40 — clip launch pads, channel faders, scene buttons",
+  "mappings": [
+    { "event": { "type": "NoteOn", "channel": 0, "number": 53 }, "binding": { "action": "select_input", "parameter": 0, "label": "Select Input 1" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 54 }, "binding": { "action": "select_input", "parameter": 1, "label": "Select Input 2" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 55 }, "binding": { "action": "select_input", "parameter": 2, "label": "Select Input 3" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 56 }, "binding": { "action": "select_input", "parameter": 3, "label": "Select Input 4" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 57 }, "binding": { "action": "select_input", "parameter": 4, "label": "Select Input 5" } },
+    { "event": { "type": "CC", "channel": 0, "number": 7 }, "binding": { "action": "fader", "parameter": 0, "label": "Fader 1" } },
+    { "event": { "type": "CC", "channel": 1, "number": 7 }, "binding": { "action": "fader", "parameter": 1, "label": "Fader 2" } },
+    { "event": { "type": "CC", "channel": 2, "number": 7 }, "binding": { "action": "fader", "parameter": 2, "label": "Fader 3" } },
+    { "event": { "type": "CC", "channel": 3, "number": 7 }, "binding": { "action": "fader", "parameter": 3, "label": "Fader 4" } },
+    { "event": { "type": "CC", "channel": 4, "number": 7 }, "binding": { "action": "fader", "parameter": 4, "label": "Fader 5" } },
+    { "event": { "type": "CC", "channel": 0, "number": 14 }, "binding": { "action": "master_opacity", "parameter": 0, "label": "Master" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 82 }, "binding": { "action": "scene_recall", "parameter": 0, "label": "Scene 1" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 83 }, "binding": { "action": "scene_recall", "parameter": 1, "label": "Scene 2" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 84 }, "binding": { "action": "scene_recall", "parameter": 2, "label": "Scene 3" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 85 }, "binding": { "action": "scene_recall", "parameter": 3, "label": "Scene 4" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 86 }, "binding": { "action": "scene_recall", "parameter": 4, "label": "Scene 5" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 91 }, "binding": { "action": "auto_transition", "parameter": 0, "label": "Auto Transition" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 81 }, "binding": { "action": "cut", "parameter": 0, "label": "Cut" } },
+    { "event": { "type": "NoteOn", "channel": 0, "number": 93 }, "binding": { "action": "record_toggle", "parameter": 0, "label": "Record Toggle" } },
+    { "event": { "type": "CC", "channel": 0, "number": 15 }, "binding": { "action": "t_bar", "parameter": 0, "label": "T-Bar" } }
+  ]
+}

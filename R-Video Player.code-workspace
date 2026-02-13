@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+    ],
+    "settings": {
+        "files.associations": {
+            "*.glsl": "glsl",
+            "*.compute": "glsl",
+            "*.vert": "glsl",
+            "*.frag": "glsl",
+            "*.cu": "cuda-cpp",
+            "*.cuh": "cuda-cpp",
+            "translations/*.ts": "xml"
+        },
+        "typescript.validate.enable": false,
+        "javascript.validate.enable": false,
+        "typescript.tsc.autoDetect": "off"
+    }
+}

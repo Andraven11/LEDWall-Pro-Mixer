@@ -1,0 +1,129 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  LEDWall Pro Mixer — CI Pipeline (GitHub Actions)
+#
+#  Triggers: push to main/develop, pull requests to main/develop
+#  Matrix:   Windows (MSVC 2022) × Debug/Release
+#
+#  Steps:
+#    1. Checkout + cache Qt & FFmpeg
+#    2. CMake configure + build
+#    3. Run GoogleTest suite (152 tests)
+#    4. Upload build artifacts
+# ═══════════════════════════════════════════════════════════════════════════════
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  QT_VERSION: "6.6.0"
+  QT_ARCH: "win64_msvc2019_64"
+  FFMPEG_URL: "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl-shared.zip"
+
+jobs:
+  build:
+    name: Windows ${{ matrix.build_type }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+
+    steps:
+      # ── Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── Install Qt ────────────────────────────────────────────────────────
+      - name: Install Qt ${{ env.QT_VERSION }}
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          target: desktop
+          arch: ${{ env.QT_ARCH }}
+          modules: "qtnetworkauth"
+          cache: true
+          cache-key-prefix: qt-${{ env.QT_VERSION }}
+
+      # ── Download FFmpeg ───────────────────────────────────────────────────
+      - name: Cache FFmpeg
+        id: cache-ffmpeg
+        uses: actions/cache@v4
+        with:
+          path: third_party/ffmpeg
+          key: ffmpeg-win64-gpl-shared-v1
+
+      - name: Download FFmpeg
+        if: steps.cache-ffmpeg.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "third_party/ffmpeg" -Force | Out-Null
+          $zipPath = "third_party/ffmpeg/ffmpeg.zip"
+          Write-Host "Downloading FFmpeg..."
+          Invoke-WebRequest -Uri $env:FFMPEG_URL -OutFile $zipPath -UseBasicParsing
+          Write-Host "Extracting..."
+          Expand-Archive -Path $zipPath -DestinationPath "third_party/ffmpeg" -Force
+          Remove-Item $zipPath
+          Write-Host "FFmpeg extracted to third_party/ffmpeg/"
+          Get-ChildItem "third_party/ffmpeg" -Recurse -Depth 1 | Select-Object FullName
+
+      # ── Configure ─────────────────────────────────────────────────────────
+      - name: CMake Configure
+        shell: pwsh
+        run: |
+          cmake -B build `
+            -G "Visual Studio 17 2022" -A x64 `
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} `
+            -DENABLE_FFMPEG=ON `
+            -DBUILD_TESTS=ON `
+            -DCMAKE_PREFIX_PATH="$env:Qt6_DIR"
+
+      # ── Build ─────────────────────────────────────────────────────────────
+      - name: CMake Build
+        shell: pwsh
+        run: |
+          cmake --build build --config ${{ matrix.build_type }} --parallel $env:NUMBER_OF_PROCESSORS
+
+      # ── Test ──────────────────────────────────────────────────────────────
+      - name: Run Tests
+        shell: pwsh
+        working-directory: build
+        env:
+          QT_QPA_PLATFORM: "offscreen"
+        run: |
+          # Add Qt + FFmpeg DLLs to PATH for test discovery
+          $qtBin   = Join-Path $env:Qt6_DIR "bin"
+          $ffBin   = (Get-ChildItem -Path "..\third_party\ffmpeg" -Recurse -Filter "avcodec*.dll" -ErrorAction SilentlyContinue |
+                      Select-Object -First 1).DirectoryName
+          $paths   = @($env:PATH)
+          if ($qtBin)  { $paths = @($qtBin) + $paths }
+          if ($ffBin)  { $paths = @($ffBin) + $paths }
+          # Also add the build output dir for shared libs
+          $paths = @((Get-Location).Path) + $paths
+          # For multi-config generators (VS), DLLs land in config subdir
+          $configDir = Join-Path (Get-Location).Path "${{ matrix.build_type }}"
+          if (Test-Path $configDir) { $paths = @($configDir) + $paths }
+          $env:PATH = ($paths -join ";")
+
+          ctest --build-config ${{ matrix.build_type }} --output-on-failure --timeout 60
+
+      # ── Upload Artifacts ──────────────────────────────────────────────────
+      - name: Upload build artifacts
+        if: matrix.build_type == 'Release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEDWallProMixer-win64-${{ github.sha }}
+          path: |
+            build/Release/LEDWallProMixer.exe
+            build/Release/*.dll
+          retention-days: 14
+          if-no-files-found: warn
