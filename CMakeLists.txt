@@ -606,7 +606,7 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Professional LED Wall Video Mixing Softwa
 set(CPACK_PACKAGE_INSTALL_DIRECTORY "LEDWall Pro Mixer")
 if(WIN32)
     set(CPACK_GENERATOR "ZIP")
-    set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/resources/icons/Logo r piuma.ico")
+    set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/resources/icons/app_icon.ico")
 endif()
 include(CPack)
 

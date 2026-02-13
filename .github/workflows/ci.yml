@@ -7,7 +7,7 @@
 #  Steps:
 #    1. Checkout + cache Qt & FFmpeg
 #    2. CMake configure + build
-#    3. Run GoogleTest suite (152 tests)
+#    3. Run GoogleTest suite (192 tests)
 #    4. Upload build artifacts
 # ═══════════════════════════════════════════════════════════════════════════════
 

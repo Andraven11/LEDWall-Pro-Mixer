@@ -1,10 +1,15 @@
-# Build directories
+# ═══════════════════════════════════════════════════════════════════════════════
+#  LEDWall Pro Mixer — .gitignore
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ─── Build output ──────────────────────────────────────────────────────────────
 build/
 build_*/
 install/
 .build/
+dist/
 
-# CMake
+# ─── CMake ─────────────────────────────────────────────────────────────────────
 CMakeCache.txt
 CMakeFiles/
 CMakeScripts/
@@ -16,7 +21,7 @@ compile_commands.json
 CTestTestfile.cmake
 _deps
 
-# Visual Studio / MSBuild
+# ─── Visual Studio / MSBuild ──────────────────────────────────────────────────
 .vs/
 *.vcxproj
 *.vcxproj.filters
@@ -28,7 +33,7 @@ _deps
 *.sln.docstates
 *.vcpkg/
 
-# Qt
+# ─── Qt ────────────────────────────────────────────────────────────────────────
 *.pro.user
 *.pro.user.*
 *.qbs.user
@@ -46,7 +51,7 @@ Makefile*
 .qmake.cache
 .qmake.stash
 
-# Executables
+# ─── Binaries & libraries ─────────────────────────────────────────────────────
 *.exe
 *.out
 *.app
@@ -54,8 +59,6 @@ Makefile*
 *.rpm
 *.dmg
 *.pkg
-
-# Libraries
 *.so
 *.so.*
 *.dylib
@@ -65,18 +68,18 @@ Makefile*
 *.la
 *.lo
 
-# Object files
+# ─── Object files ─────────────────────────────────────────────────────────────
 *.o
 *.obj
 *.ko
 *.elf
 
-# CUDA
+# ─── CUDA ──────────────────────────────────────────────────────────────────────
 *.cubin
 *.fatbin
 *.ptx
 
-# Temporary files
+# ─── Temporary files ──────────────────────────────────────────────────────────
 *.tmp
 *.temp
 *~
@@ -85,60 +88,56 @@ Makefile*
 .DS_Store
 Thumbs.db
 
-# IDE files
+# ─── IDE / Editor ─────────────────────────────────────────────────────────────
+.cursor/
 .vscode/settings.json.local
-# Keep workspace file
-# *.code-workspace
 
-# Logs
+# ─── Logs ──────────────────────────────────────────────────────────────────────
 *.log
 logs/
 aqtinstall.log
 
-# Cache
+# ─── Cache ─────────────────────────────────────────────────────────────────────
 .cache/
 *.cache
 
-# Performance profiling
+# ─── Performance profiling ─────────────────────────────────────────────────────
 *.nvprof
 *.qdrep
 *.qdstrm
 perf.data*
 gmon.out
 
-# AI Models (large files)
+# ─── AI models (large files) ──────────────────────────────────────────────────
 models/*.onnx
 models/*.trt
 models/*.pth
 models/*.bin
 
-# Video test files
+# ─── Test media ────────────────────────────────────────────────────────────────
 test_videos/
 samples/
 
-# Third party libraries build artifacts (source is tracked)
+# ─── Third-party build artifacts (source headers are tracked) ─────────────────
 third_party/*/build/
 third_party/*/CMakeFiles/
 third_party/ffmpeg/ffmpeg-*/
 
-# Documentation generated files
+# ─── Generated documentation ──────────────────────────────────────────────────
 docs/html/
 docs/latex/
 *.pdf
 
-# Configuration files with sensitive data
+# ─── Secrets & credentials ────────────────────────────────────────────────────
 config/production.json
 config/secrets.json
 *.key
-*.pem# Python virtual environment
+*.pem
+
+# ─── Python ────────────────────────────────────────────────────────────────────
 .venv/
 __pycache__/
 *.pyc
 
-# Node
+# ─── Node ──────────────────────────────────────────────────────────────────────
 node_modules/
-
-dist/
-
-.cursor/
-

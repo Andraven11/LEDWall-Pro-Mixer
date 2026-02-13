@@ -37,7 +37,7 @@ AllowNoIcons=yes
 OutputDir=Output
 OutputBaseFilename=LEDWallProMixer-Setup-{#MyAppVersion}
 ; Application icon
-SetupIconFile=..\resources\icons\Logo r piuma.ico
+SetupIconFile=..\resources\icons\app_icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 ; Compression
 Compression=lzma2/ultra64
@@ -101,8 +101,8 @@ Source: "{#BuildDir}\config\*"; DestDir: "{app}\config"; Flags: ignoreversion re
 Source: "..\config\default.json"; DestDir: "{app}\config"; Flags: ignoreversion skipifsourcedoesntexist
 
 ; ── Resources ────────────────────────────────────────────────────
-Source: "..\resources\icons\Logo r piuma.ico"; DestDir: "{app}\resources\icons"; Flags: ignoreversion
-Source: "..\resources\icons\Logo r piuma.png"; DestDir: "{app}\resources\icons"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\resources\icons\app_icon.ico"; DestDir: "{app}\resources\icons"; Flags: ignoreversion
+Source: "..\resources\icons\app_icon.png"; DestDir: "{app}\resources\icons"; Flags: ignoreversion skipifsourcedoesntexist
 
 ; ── VC++ Redistributable ─────────────────────────────────────────
 ; Downloaded from: https://aka.ms/vs/17/release/vc_redist.x64.exe

@@ -2,7 +2,7 @@
 
 **Professional Live Video Mixer for LED Walls, Multi-Screen Installations & Broadcast**
 
-Version **2.0.0** · Windows 10/11 · Qt 6.6 · OpenGL 3.3+ · FFmpeg 8.0
+Version **3.0.0** · Windows 10/11 · Qt 6.6 · OpenGL 3.3+ · FFmpeg 8.0
 
 ---
 
@@ -49,6 +49,28 @@ Version **2.0.0** · Windows 10/11 · Qt 6.6 · OpenGL 3.3+ · FFmpeg 8.0
 ### AI Processing
 - **ONNX Runtime** — optional inference pipeline for video enhancement
 - **Bilateral Denoise** — CPU fallback when ONNX is not available
+
+### Remote Control (v3.0)
+- **WebSocket Server** (port 9800) — JSON-RPC real-time commands and event broadcast
+- **REST API** (port 9801) — HTTP endpoints with CORS support
+- 15 command handlers: cut, auto transition, scene selection, audio control, recording, streaming
+
+### Audio DSP Effects (v3.0)
+- **4-Band Parametric EQ** — Low Shelf / Peak / Peak / High Shelf, per-channel
+- **Compressor** — threshold, ratio, attack, release, knee, makeup gain
+- **Limiter** — brick-wall limiting with lookahead
+- **Delay** — sync-able delay with feedback and dry/wet mix
+- **Effect Chains** — per-channel processing chains with bypass
+
+### HDR / 10-bit Pipeline (v3.0)
+- **10-bit internal** — GL_RGB10_A2 / GL_RGBA16F framebuffers
+- **PQ (ST 2084) transfer** — EOTF/OETF via dedicated GLSL shaders
+- **HDR tone mapping** — Reinhard, ACES filmic, Hable/Uncharted2
+
+### Hardware Optimization (v3.0)
+- **CPU detection** — CPUID-based SIMD capability and microarchitecture identification
+- **GPU profiling** — NVIDIA / AMD series detection with VRAM and feature flags
+- **Auto-tuning** — thread counts, buffer sizes, and quality presets based on detected hardware
 
 ---
 
@@ -205,7 +227,7 @@ MP4 (H.264 / H.265), MKV with NVENC hardware encoding, configurable bitrate and 
 - Close the Elgato Stream Deck software if it conflicts
 
 ### Build Errors
-- See [docs/QUICK_START.md](docs/QUICK_START.md) for development environment setup
+- See [docs/en/QUICK_START.md](docs/en/QUICK_START.md) for development environment setup
 - Ensure Qt 6.6, CMake 3.25+, and MSVC 2022 BuildTools are installed
 - FFmpeg SDK must be in `third_party/ffmpeg/`
 
@@ -213,15 +235,22 @@ MP4 (H.264 / H.265), MKV with NVENC hardware encoding, configurable bitrate and 
 
 ## Documentation
 
-| Document | Audience | Description |
+Full bilingual documentation is available in the [docs/](docs/INDEX.md) directory.
+
+| Document | Language | Description |
 |---|---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Developers | Complete software architecture and module reference |
-| [docs/QUICK_START.md](docs/QUICK_START.md) | Developers | Build environment setup guide |
-| [docs/PERFORMANCE_GUIDE.md](docs/PERFORMANCE_GUIDE.md) | Operators | Performance tuning and optimization tips |
-| [CHANGELOG.md](CHANGELOG.md) | All | Version history and release notes |
+| [docs/INDEX.md](docs/INDEX.md) | EN / IT | Documentation index |
+| [docs/en/ARCHITECTURE.md](docs/en/ARCHITECTURE.md) | English | Software architecture and module reference |
+| [docs/en/QUICK_START.md](docs/en/QUICK_START.md) | English | Build environment setup guide |
+| [docs/en/USER_GUIDE.md](docs/en/USER_GUIDE.md) | English | Complete user guide |
+| [docs/en/PERFORMANCE_GUIDE.md](docs/en/PERFORMANCE_GUIDE.md) | English | Performance tuning and optimization |
+| [docs/en/API_REFERENCE.md](docs/en/API_REFERENCE.md) | English | Remote Control API reference |
+| [docs/it/README.md](docs/it/README.md) | Italiano | Documentazione completa in italiano |
+| [CHANGELOG.md](CHANGELOG.md) | EN | Version history and release notes |
+| [ROADMAP.md](ROADMAP.md) | EN | Development roadmap |
 
 ---
 
 ## License
 
-Proprietary — All rights reserved.
+MIT License — see [LICENSE](LICENSE) for details.

@@ -6,12 +6,12 @@
 #include <winver.h>
 
 // Application icon (must be IDI_ICON1 = 1 for Qt to pick it up)
-IDI_ICON1 ICON "icons\\Logo r piuma.ico"
+IDI_ICON1 ICON "icons\\app_icon.ico"
 
 // Version information
 VS_VERSION_INFO VERSIONINFO
-    FILEVERSION     1,0,0,0
-    PRODUCTVERSION  1,0,0,0
+    FILEVERSION     3,0,0,0
+    PRODUCTVERSION  3,0,0,0
     FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
 #ifdef _DEBUG
     FILEFLAGS       VS_FF_DEBUG
@@ -28,12 +28,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "LEDWall Pro\0"
             VALUE "FileDescription",  "LEDWall Pro Mixer — Professional Video Mixing\0"
-            VALUE "FileVersion",      "1.0.0.0\0"
+            VALUE "FileVersion",      "3.0.0.0\0"
             VALUE "InternalName",     "LEDWallProMixer\0"
             VALUE "LegalCopyright",   "Copyright (C) 2026 LEDWall Pro\0"
             VALUE "OriginalFilename", "LEDWallProMixer.exe\0"
             VALUE "ProductName",      "LEDWall Pro Mixer\0"
-            VALUE "ProductVersion",   "1.0.0.0\0"
+            VALUE "ProductVersion",   "3.0.0.0\0"
         END
     END
     BLOCK "VarFileInfo"
